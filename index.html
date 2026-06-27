@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 18th Birthday, Keziah ♥</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #FFF0F5;
+      color: #3a0c20;
+      overflow-x: hidden;
+    }
+
+    /* ─── FLOATING PETALS (global) ─── */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -20px;
+      border-radius: 50% 0 50% 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { opacity: 0.65; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0;    transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* ─── FLOATING PHOTOS ───
+       Circular photos that drift gently at the left and right edges
+       of the screen. Hidden on mobile where they'd cover content. */
+    #float-photos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .float-photo, .float-placeholder {
+        opacity: 0.6;
+        border-width: 3px;
+      }
+    }
+
+    .float-photo {
+      position: absolute;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.7);
+      box-shadow: 0 6px 28px rgba(233,30,140,0.25);
+      opacity: 0.85;
+    }
+    .float-placeholder {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFB6C1, #e91e8c);
+      border: 4px solid rgba(255,255,255,0.65);
+      box-shadow: 0 6px 28px rgba(233,30,140,0.22);
+      opacity: 0.45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: white;
+      text-align: center;
+    }
+
+    /* Six distinct float paths so each photo moves differently */
+    @keyframes float-a {
+      0%,100% { transform: translate(  0px,   0px) rotate( 0deg); }
+      25%     { transform: translate( 22px, -32px) rotate( 3deg); }
+      50%     { transform: translate(-12px, -58px) rotate(-2deg); }
+      75%     { transform: translate(-32px, -18px) rotate( 4deg); }
+    }
+    @keyframes float-b {
+      0%,100% { transform: translate(  0px,  0px) rotate( 0deg); }
+      25%     { transform: translate(-28px, 32px) rotate(-3deg); }
+      50%     { transform: translate( 18px, 58px) rotate( 2deg); }
+      75%     { transform: translate( 38px, 12px) rotate(-4deg); }
+    }
+    @keyframes float-c {
+      0%,100% { transform: translate( 0px,  0px) rotate(0deg); }
+      33%     { transform: translate(32px, 42px) rotate(4deg); }
+      66%     { transform: translate(-22px, 68px) rotate(-3deg); }
+    }
+    @keyframes float-d {
+      0%,100% { transform: translate(  0px,   0px) rotate( 0deg); }
+      30%     { transform: translate(-38px, -28px) rotate(-4deg); }
+      60%     { transform: translate( 28px, -52px) rotate( 3deg); }
+    }
+    @keyframes float-e {
+      0%,100% { transform: translate( 0px,  0px) rotate( 0deg); }
+      40%     { transform: translate(30px, 40px) rotate(-3deg); }
+      70%     { transform: translate(-18px, 22px) rotate( 3deg); }
+    }
+    @keyframes float-f {
+      0%,100% { transform: translate(  0px,   0px) rotate( 0deg); }
+      35%     { transform: translate(-25px, -45px) rotate( 3deg); }
+      65%     { transform: translate( 35px, -18px) rotate(-4deg); }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      height: 100vh;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      /* 📸 Replace with: background: url('photos/hero.jpg') center/cover no-repeat; */
+      background: linear-gradient(160deg, #ff6fa0 0%, #6e0037 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(255,105,135,.2) 0%, rgba(110,0,55,.5) 100%);
+      z-index: 1;
+    }
+
+    /* Flower container lives inside hero so overflow:hidden clips it */
+    #hero-flowers {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes flower-drift {
+      0%   { transform: translateY(0);       opacity: 0; }
+      6%   { opacity: 0.65; }
+      88%  { opacity: 0.55; }
+      100% { transform: translateY(-130vh);  opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 0 1.5rem;
+    }
+    .hero-eyebrow {
+      font-weight: 300;
+      font-size: .78rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      opacity: .8;
+    }
+
+    /* ✨ Glowing pink name */
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3.5vw, 1.9rem);
+      margin-bottom: .4rem;
+      color: #fff;
+      text-shadow:
+        0 0 8px #ff80ab,
+        0 0 22px #ff4081,
+        0 0 48px #e91e8c;
+      animation: name-glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes name-glow {
+      from {
+        text-shadow:
+          0 0 6px  #fff,
+          0 0 14px #ffb6d9,
+          0 0 28px #ff80ab,
+          0 0 52px #ff4081,
+          0 0 80px #e91e8c;
+        color: #fff;
+      }
+      to {
+        text-shadow:
+          0 0 10px #fff,
+          0 0 22px #ffcce0,
+          0 0 44px #ff80ab,
+          0 0 82px #e91e8c,
+          0 0 120px #c2185b,
+          0 0 160px #ff4081;
+        color: #ffe4f2;
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 12vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.02em;
+      text-shadow: 0 4px 30px rgba(0,0,0,.2);
+    }
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(.95rem, 2.5vw, 1.2rem);
+      margin-top: 1.5rem;
+      opacity: .82;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      color: rgba(255,255,255,.5);
+      font-size: .62rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      animation: nudge 2.5s ease-in-out infinite;
+      z-index: 2;
+    }
+    .scroll-cue::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 34px;
+      background: rgba(255,255,255,.4);
+    }
+    @keyframes nudge {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── LETTER SECTIONS ─── */
+    .letter-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.5rem;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    @media (min-width: 768px) {
+      .letter-section { background-attachment: fixed; }
+    }
+    .letter-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,245,250,.56);
+    }
+
+    /*
+      📸 SECTION BACKGROUNDS
+      Each section gets its own shade — a gradient journey from
+      the softest blush all the way down to deep crimson.
+      To use a real photo, replace the line with:
+        background: url('photos/photo1.jpg') center/cover;
+    */
+    .s1 { background: linear-gradient(135deg, #FFF0F8 0%, #FFD6EC 100%); } /* Petal blush     */
+    .s2 { background: linear-gradient(150deg, #FFE4F2 0%, #FFAED8 100%); } /* Powder rose     */
+    .s3 { background: linear-gradient(135deg, #FFC9E5 0%, #FF85C2 100%); } /* Bubblegum       */
+    .s4 { background: linear-gradient(145deg, #FFB3D9 0%, #FF5FAB 100%); } /* Flamingo        */
+    .s5 { background: linear-gradient(135deg, #FF8EC6 0%, #F0328E 100%); } /* Hot pink        */
+    .s6 { background: linear-gradient(150deg, #FF6DB8 0%, #D81B7A 100%); } /* Vivid rose      */
+    .s7 { background: linear-gradient(135deg, #E83DA0 0%, #B5005E 100%); } /* Deep magenta    */
+    .s8 { background: linear-gradient(145deg, #C2185B 0%, #7B0035 100%); } /* Crimson velvet  */
+
+    /* ─── SECTION FLOWERS (in each letter section) ─── */
+    .section-flowers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    @keyframes section-flower-rise {
+      0%   { transform: translateY(0px)   rotate(0deg);  opacity: 0;    }
+      10%  { opacity: 0.5; }
+      50%  { transform: translateY(-28px) rotate(8deg);  opacity: 0.48; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(0px)   rotate(0deg);  opacity: 0;    }
+    }
+
+    /* Frosted glass card — z-index 6 keeps it above the z-5 floating photos */
+    .letter-card {
+      position: relative;
+      z-index: 6;
+      max-width: 660px;
+      width: 100%;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 3px;
+      padding: clamp(2rem,5vw,3.5rem) clamp(1.8rem,5vw,3.5rem);
+      box-shadow: 0 12px 55px rgba(194,24,91,.12);
+      border-left: 3px solid #e91e8c;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .85s ease, transform .85s ease;
+    }
+    .letter-card.visible { opacity:1; transform:translateY(0); }
+
+    .card-label {
+      display: block;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: #e91e8c;
+      margin-bottom: 1.5rem;
+    }
+    .card-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.13rem);
+      line-height: 2;
+      color: #3a0c20;
+    }
+
+    /* ─── CLOSING ─── */
+    .closing {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(150deg, #FCE4EC 0%, #F8BBD0 50%, #F48FB1 100%);
+      text-align: center;
+      position: relative;
+      z-index: 6;
+    }
+    .closing-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: #c2185b;
+      margin-bottom: 2rem;
+    }
+    .closing-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: #880e4f;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .heart {
+      font-size: 2rem;
+      color: #e91e8c;
+      animation: pulse 1.6s ease-in-out infinite;
+      margin-bottom: 2rem;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.2); }
+    }
+    .closing-signature {
+      font-weight: 300;
+      font-size: .85rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #ad1457;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Global floating petals (18 = one per birthday year) -->
+  <div id="petals"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       FLOATING PHOTOS
+       Six circular photos drift at the left and right screen edges.
+       📸 Replace each src value with your own photo paths.
+          Recommended: square or portrait crops work best in circles.
+          Put the files in a "photos/" folder next to index.html.
+  ════════════════════════════════════════════════════════ -->
+  <div id="float-photos">
+    <!-- LEFT SIDE (photos hug the left edge) -->
+    <img class="float-photo" src="photos/float1.jpg"
+         data-anim="float-a" data-dur="18s" data-delay="-3s"
+         data-size="130" data-top="10%" data-left="1%">
+
+    <img class="float-photo" src="photos/float2.jpg"
+         data-anim="float-b" data-dur="23s" data-delay="-10s"
+         data-size="105" data-top="50%" data-left="0%">
+
+    <img class="float-photo" src="photos/float3.jpg"
+         data-anim="float-d" data-dur="20s" data-delay="-6s"
+         data-size="118" data-top="76%" data-left="2%">
+
+    <!-- RIGHT SIDE (photos hug the right edge) -->
+    <img class="float-photo" src="photos/float4.jpg"
+         data-anim="float-c" data-dur="25s" data-delay="-15s"
+         data-size="122" data-top="16%" data-left="83%">
+
+    <img class="float-photo" src="photos/float5.jpg"
+         data-anim="float-e" data-dur="19s" data-delay="-8s"
+         data-size="108" data-top="53%" data-left="85%">
+
+    <img class="float-photo" src="photos/float6.jpg"
+         data-anim="float-f" data-dur="21s" data-delay="-2s"
+         data-size="95" data-top="80%" data-left="84%">
+  </div>
+
+  <!-- ════ HERO ════════════════════════════════════════════════ -->
+  <section class="hero">
+    <!-- Pink SVG flowers rise up through the hero background -->
+    <div id="hero-flowers"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">A letter for our beloved, kind, hard-drinking, precious woman!</p>
+      <p class="hero-name">Dear Keziah,</p>
+      <h1 class="hero-title">Happy 18th Birthday!</h1>
+      <p class="hero-sub">Eighteen years of you — we are very blessed to have you in our lives, Kizi!.</p>
+    </div>
+    <div class="scroll-cue">Scroll To unravel</div>
+  </section>
+
+  <!-- ════ SECTION 1 ════ -->
+  <section class="letter-section s1">
+    <div class="section-flowers" data-hues='["#FFB6C1","#FFCCE0","#FFD6EC","#FFF0F8","#FF85C2"]'></div>
+    <div class="letter-card">
+      <span class="card-label">1 in 400 trillion, that's the chance of you being born (˶ˆᗜˆ˵)💕 —</span>
+      <p class="card-text">
+        18 years ago, on the 17th day of the 6th month of the year, a baby was born, Kizi! I wrote this letter for you since you said you really appreciate these kinds of stuff.
+(I started writing this in 26th of May as a draft in my Notes app btw).
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 2 ════ -->
+  <section class="letter-section s2">
+    <div class="section-flowers" data-hues='["#FFAED8","#FFD6EC","#FF80AB","#FFB6C1","#FFCCE0"]'></div>
+    <div class="letter-card">
+      <span class="card-label">I hope you know how great you are!🤩 —</span>
+      <p class="card-text">
+        To my dearest (dearest?!) Keziah, 
+Happy Birthday! You’re turning 18 na and I am glad to have met a woman like you. Let’s take a dive into all the things that I, or we, are proud of you for. Countless achievements have reached your hands not by accident but due to your unwavering effort in chasing them. When you told me that you sometimes doubt yourself, I found it hard to believe since you are already quite an accomplished woman. But medals and trophies, of course, aren’t the only things you bring to the table. Your character especially, is the blossoming trait you have. The warm kindness you show for your friends, the modesty you carry yourself with, and the oh-so-considerate love when it comes to your family. You have grown into the kind of woman and role model your younger siblings can look up to, and a lovely daughter to your mom and dad. I’m sure you’ve made the Lord also proud.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 3 ════ -->
+  <section class="letter-section s3">
+    <div class="section-flowers" data-hues='["#FF85C2","#FFAED8","#FF4081","#FFC9E5","#FFB6C1"]'></div>
+    <div class="letter-card">
+      <span class="card-label">Biga Time, dito talaga nag start HAHAHAHAHA😋 —</span>
+      <p class="card-text">
+        I’d like to recall the time when I began to have eyes for you back in 12th grade. I often reminisce that memory of me walking upstairs to my classroom when all of a sudden I felt drawn to look ahead of me, then after looking across to the next building, I watch as you tried to walk in those heels as our eyes met. I don’t solely base my feelings on appearance when it comes to liking someone, but I’d like to set that aside this time to say you looked so lovely in red. Contrary to that, looking through your socials and finding out you’re somewhat committed to our shared faith, you immediately passed one of my standards there😛. I found myself taking every chance I could get to catch a glimpse of you, especially your charming smiles. Lovely-looking, God-fearing, modest, and kind, so rare these days.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 4 ════ -->
+  <section class="letter-section s4">
+    <div class="section-flowers" data-hues='["#FF5FAB","#FF80AB","#FFB3D9","#FF4081","#FFAED8"]'></div>
+    <div class="letter-card">
+      <span class="card-label">Fav memories,kalahuya pa gid😭 —</span>
+      <p class="card-text">
+        I’m really glad that we already have good moments together. Our first meet up where the atmosphere wasn’t awkward at all, our first meals in jollibee, and the long walks to here and there. Our first core memory when I unknowingly walked towards a kanal HAHAHAHHAHA😭 it was so unreal to hear you laugh your guts out. I love how we’ve never really fought. You’re quite smug about it lol but it’s true that it’s because you’re very understanding and kind, I can’t deny it. I also do my best to be patient with you when you get all emotional. It’s a collective effort that keeps us two in peace and that’s really nice. Even if we ever do fight about something, I’ll make sure to meet you where you’re at.
+
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 5 ════ -->
+  <section class="letter-section s5">
+    <div class="section-flowers" data-hues='["#F0328E","#FF8EC6","#FF5FAB","#fff","#FFAED8"]'></div>
+    <div class="letter-card">
+      <span class="card-label">Whatever may happen, it's for the best♥️ —</span>
+      <p class="card-text">
+        Let me talk about something that may be uncomfy—something funny but necessary. About this thing between us. I’m not sure where we’ll end up, I actually pray every night for God to take care of us and let things just go how they should. Whatever may happen in the end, just know it’s what Christ wills for us
+
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 6 ════ -->
+  <section class="letter-section s6">
+    <div class="section-flowers" data-hues='["#fff","#FFB6C1","#FF6DB8","#FFAED8","#FF80AB"]'></div>
+    <div class="letter-card">
+      <span class="card-label">My words of advice😎🧠 —</span>
+      <p class="card-text">
+        There’s something I don’t want you to ever lose, something that fits you when you wear it—that benevolent smile of yours. And another thing you should always hold on to: your self-confidence. You need boldness coupled with delusional self-belief to catch up with your dreams. The universe rewards those who have the audacity. Take that as my advice. I also want to address one of your problems you shared with me—a problem with peer pressure. Let me change your perspective—try seeing it this way. High expectations of you mean people are confident in your skills and deem you capable, no one really expects much from someone incapable right? The pressure you feel is a privilege not everyone gets to experience. When the time comes for you to become your own person and going through the motions of adulthood, expect failures and low points at times but don’t muck around in your emotions. My advice is: you’re already at a low point, avoid making it worse by sinking in your negative thoughts. Cry, pray, and just get back up again. 
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 7 ════ -->
+  <section class="letter-section s7">
+    <div class="section-flowers" data-hues='["#FFB6C1","#fff","#FF80AB","#FFCCE0","#FF4081"]'></div>
+    <div class="letter-card">
+      <span class="card-label">Take care of your parents always, Kez💕 —</span>
+      <p class="card-text">
+      Respect your parents. We often overlook to think about what our parents go through for us every day so to repay them, we have to be kind and considerate. After all, they’re the backbone of our everyday survival. You’re very privileged to have great parents, Kez. They’re humble, hardworking, and good people. I don’t know them well, but I can tell they’re the kind who are actually fit to be parents.
+
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ SECTION 8 ════ -->
+  <section class="letter-section s8">
+    <div class="section-flowers" data-hues='["#fff","#FFD6EC","#FFB6C1","#FF80AB","#FFAED8"]'></div>
+    <div class="letter-card">
+      <span class="card-label">As you turn eighteen, don't forget Christ🫡✝️ —</span>
+      <p class="card-text">
+      May Christ guide you and supply you with all your needs in all your endeavors today and tomorrow. I pray He’ll lay all the opportunites you need to your feet. For you to take them and weave them piece by piece, each stroke with purpose and each error with patience, meticulously woven until a lovely piece forms. A final piece—a mosaic of all your collective efforts. Everything piecing together a bright future—one where your loved are woven into as well.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════ CLOSING ════ -->
+  <section class="closing">
+    <div class="section-flowers" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;" data-hues='["#FFB6C1","#FFCCE0","#FF80AB","#FFF0F8","#FF69B4"]'></div>
+    <span class="closing-label">With all my heart</span>
+    <p class="closing-quote">
+      "Happiest birthday, Keziah! Continue chasing the starts. So one day, when you look back, you'll realize you've gone beyond the sky!"
+    </p>
+    <div class="heart">♥</div>
+    <!-- ✏️ Replace [Your Name] with your name -->
+    <p class="closing-signature">— Nathan🔥❤️</p>
+  </section>
+
+  <script>
+    /* ── SCROLL-REVEAL ──────────────────────────────────── */
+    const revealObserver = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      }),
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.letter-card').forEach(c => revealObserver.observe(c));
+
+    /* ── FLOATING PETALS (18 = one per birthday year) ───── */
+    const petalBox   = document.getElementById('petals');
+    const petalHues  = ['#FFB6C1','#FF80AB','#F48FB1','#FCE4EC','#FF4081','#F8BBD0'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.classList.add('petal');
+      const s = Math.random() * 12 + 5;
+      p.style.cssText = `
+        width:${s}px; height:${s}px;
+        left:${Math.random()*100}vw;
+        background:${petalHues[i % petalHues.length]};
+        animation-duration:${Math.random()*9+6}s;
+        animation-delay:-${Math.random()*12}s;
+      `;
+      petalBox.appendChild(p);
+    }
+
+    /* ── FLOATING PHOTOS ───────────────────────────────────
+       Reads the data-* attributes off each <img> and sets
+       its position + animation. If a photo fails to load,
+       swaps it for a soft pink placeholder circle instead.  */
+    function applyFloat(el) {
+      const isMobile = window.innerWidth <= 900;
+      const scale    = isMobile ? 0.55 : 1;
+      const size     = Math.round(el.dataset.size * scale);
+      el.style.cssText = `
+        width:  ${size}px;
+        height: ${size}px;
+        top:    ${el.dataset.top};
+        left:   ${el.dataset.left};
+        animation: ${el.dataset.anim} ${el.dataset.dur} ${el.dataset.delay} ease-in-out infinite;
+      `;
+    }
+
+    document.querySelectorAll('.float-photo').forEach(img => {
+      applyFloat(img);
+
+      img.onerror = () => {
+        const ph = document.createElement('div');
+        ph.classList.add('float-placeholder');
+        ph.innerHTML = 'add<br>photo';
+        Object.assign(ph.dataset, img.dataset);
+        applyFloat(ph);
+        img.replaceWith(ph);
+      };
+    });
+
+    /* ── HERO FLOWERS ──────────────────────────────────────
+       Generates SVG 5-petal flowers that rise through the hero.
+       hero has overflow:hidden so they're clipped at top/bottom. */
+    const flowerBox    = document.getElementById('hero-flowers');
+    const flowerHues   = ['#FFB6C1','#FF80AB','#F48FB1','#FF4081','#F8BBD0','#FFCCE0','#FF69B4'];
+    const flowerDots   = ['#fff5f8','#fff0f5','#ffe8f1'];
+    const ns           = 'http://www.w3.org/2000/svg';
+
+    function makeFlowerSVG(container, hues, dots, riseAnim) {
+      const size     = Math.random() * 28 + 14;
+      const color    = hues[Math.floor(Math.random() * hues.length)];
+      const dotColor = dots[Math.floor(Math.random() * dots.length)];
+      const dur      = Math.random() * 10 + 8;
+
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '-50 -50 100 100');
+      svg.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        position: absolute;
+        left: ${Math.random() * 100}%;
+        top: 100%;
+        animation: ${riseAnim} ${dur}s linear infinite;
+        animation-delay: -${Math.random() * dur}s;
+        filter: drop-shadow(0 0 4px ${color}88);
+      `;
+
+      for (let i = 0; i < 5; i++) {
+        const petal = document.createElementNS(ns, 'ellipse');
+        petal.setAttribute('cx', '0');
+        petal.setAttribute('cy', '-20');
+        petal.setAttribute('rx', '10');
+        petal.setAttribute('ry', '18');
+        petal.setAttribute('fill', color);
+        petal.setAttribute('opacity', '0.88');
+        petal.setAttribute('transform', `rotate(${i * 72})`);
+        svg.appendChild(petal);
+      }
+
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('r',    '11');
+      dot.setAttribute('fill', dotColor);
+      svg.appendChild(dot);
+
+      container.appendChild(svg);
+      setTimeout(() => svg.remove(), dur * 3000);
+    }
+
+    function makeFlower() {
+      makeFlowerSVG(flowerBox, flowerHues, flowerDots, 'flower-drift');
+    }
+
+    /* Seed the initial batch, then keep refreshing */
+    for (let i = 0; i < 16; i++) makeFlower();
+    setInterval(makeFlower, 2000);
+
+    /* ── SECTION FLOWERS ───────────────────────────────────
+       Each .section-flowers div gets its own flowers placed
+       randomly across the full section area (not just bottom).
+       They gently bob in place so they're always centered and
+       never clipped at the edges.                            */
+    document.querySelectorAll('.section-flowers').forEach(container => {
+      const rawHues = JSON.parse(container.dataset.hues || '["#FFB6C1","#FF80AB","#FF4081"]');
+      const secDots = ['#fff5f8','#fff0f5','#ffe0ef'];
+      const nsLocal = 'http://www.w3.org/2000/svg';
+
+      function spawnSectionFlower() {
+        const size     = Math.random() * 30 + 14;
+        const color    = rawHues[Math.floor(Math.random() * rawHues.length)];
+        const dotColor = secDots[Math.floor(Math.random() * secDots.length)];
+        const dur      = Math.random() * 5 + 5;   /* 5–10s bob cycle */
+        const life     = (Math.random() * 8 + 6) * 1000; /* 6–14s visible */
+
+        const svg = document.createElementNS(nsLocal, 'svg');
+        svg.setAttribute('viewBox', '-50 -50 100 100');
+        svg.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          position: absolute;
+          left: ${Math.random() * 90 + 5}%;
+          top:  ${Math.random() * 80 + 10}%;
+          animation: section-flower-rise ${dur}s ease-in-out forwards;
+          animation-delay: 0s;
+          filter: drop-shadow(0 0 5px ${color}99);
+        `;
+
+        for (let i = 0; i < 5; i++) {
+          const petal = document.createElementNS(nsLocal, 'ellipse');
+          petal.setAttribute('cx', '0');
+          petal.setAttribute('cy', '-20');
+          petal.setAttribute('rx', '10');
+          petal.setAttribute('ry', '18');
+          petal.setAttribute('fill', color);
+          petal.setAttribute('opacity', '0.85');
+          petal.setAttribute('transform', `rotate(${i * 72})`);
+          svg.appendChild(petal);
+        }
+
+        const dot = document.createElementNS(nsLocal, 'circle');
+        dot.setAttribute('r', '11');
+        dot.setAttribute('fill', dotColor);
+        svg.appendChild(dot);
+
+        container.appendChild(svg);
+        setTimeout(() => svg.remove(), life);
+      }
+
+      /* Seed a spread of flowers immediately across the section */
+      for (let i = 0; i < 12; i++) {
+        setTimeout(spawnSectionFlower, i * 300);
+      }
+      /* Keep spawning new ones continuously */
+      setInterval(spawnSectionFlower, 900);
+    });
+
+  </script>
+
+</body>
+</html>
